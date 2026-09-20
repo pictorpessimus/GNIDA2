@@ -1,0 +1,36 @@
+# Copy to config.yaml (config.yaml is gitignored).
+# All fee overrides are decimal ratios: 0.001 = 0.1%.
+
+pair: WBT/USDT
+
+# Minimum *net* spread after taker fees on both venues.
+# Edit this (or pass --min-spread-pct / --min-spread-bps) without changing code.
+min_spread_pct: 0.10
+# min_spread_bps: 10          # alternative; used if min_spread_pct is omitted
+
+# Target size per cycle. trade_size_wbt wins if both are set.
+trade_size_usdt: 50
+# trade_size_wbt: 0.6
+
+poll_interval_sec: 2.0
+dry_run: true                 # default safe mode; set false only when you intend to trade
+book_limit: 100
+order_style: market           # market (recommended) or ioc_limit
+max_book_age_sec: 5
+balance_cache_sec: 5
+request_timeout_sec: 10
+
+# How many levels of the book to log at INFO.
+log_book_levels: 3
+
+whitebit:
+  max_usdt: 200               # bot will not spend more USDT than this, even if the account has more
+  max_wbt: 5                  # bot will not sell more WBT than this, even if the account has more
+  # taker_fee: 0.001          # optional override (decimal ratio). Public default is 0.1%.
+  # maker_fee: 0.001
+
+mexc:
+  max_usdt: 200
+  max_wbt: 5
+  # taker_fee: 0.0005         # optional override. Public default is 0.05%.
+  # maker_fee: 0.0

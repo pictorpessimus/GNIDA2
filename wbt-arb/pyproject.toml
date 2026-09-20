@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wbt-arb"
+version = "0.1.0"
+description = "Cross-exchange WBT/USDT inventory arbitrage bot for WhiteBIT and MEXC"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0,<3",
+  "PyYAML>=6.0.1,<7",
+  "python-dotenv>=1.0.1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+wbt-arb = "wbt_arb.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wbt_arb*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
