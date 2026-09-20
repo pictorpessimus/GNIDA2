@@ -181,7 +181,11 @@ def evaluate_direction(
     gross = gross_spread_pct(buy_fill.vwap, sell_fill.vwap)
     buy_cost = qty * eff_buy
     sell_proceeds = qty * eff_sell
-    reason = "trade" if net >= min_spread_pct else f"net {net:.4f}% < min {min_spread_pct}%"
+    reason = (
+        f"net {net:.4f}% >= min {min_spread_pct}%"
+        if net >= min_spread_pct
+        else f"net {net:.4f}% < min {min_spread_pct}%"
+    )
     return ArbOpportunity(
         buy_venue=buy_venue,
         sell_venue=sell_venue,
